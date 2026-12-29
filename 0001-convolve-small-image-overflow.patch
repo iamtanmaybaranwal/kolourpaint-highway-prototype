@@ -1,0 +1,25 @@
+diff --git a/imagelib/effects/blitz.cpp b/imagelib/effects/blitz.cpp
+index 64aacab..2472b8b 100644
+--- a/imagelib/effects/blitz.cpp
++++ b/imagelib/effects/blitz.cpp
+@@ -440,7 +440,8 @@ QImage convolve(QImage &img, int matrix_size, float *matrix)
+             }
+             // Now we are about to start processing scanlines. First handle the
+             // part where the pixel neighborhood extends off the left edge.
+-            for (x = 0; x - edge < 0; ++x) {
++            // The image can be narrower than the kernel, so stop at the right edge too.
++            for (x = 0; x < w && x - edge < 0; ++x) {
+                 r = g = b = 0.0;
+                 m = normalize_matrix;
+                 for (matrix_y = 0; matrix_y < matrix_size; ++matrix_y) {
+@@ -455,7 +456,9 @@ QImage convolve(QImage &img, int matrix_size, float *matrix)
+                         CONVOLVE_ACC(*m, *s);
+                         ++matrix_x;
+                         ++m;
+-                        ++s;
++                        if (x + matrix_x < w) {
++                            ++s;
++                        }
+                     }
+                 }
+                 r = r < 0.0f ? 0.0f : r > 255.0f ? 255.0f : r + 0.5f;
