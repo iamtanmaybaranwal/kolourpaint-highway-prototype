@@ -3,8 +3,6 @@
 Both speed up Sharpen and Emboss, which share `convolve()` in `imagelib/effects/blitz.cpp`.
 Both give the same output as the current code. Based on KolourPaint commit 42e8d17.
 
-Written with Claude (AI). Read and understand every line before you use any of it,
-and disclose the AI help in your merge request.
 
 ## The two options
 
